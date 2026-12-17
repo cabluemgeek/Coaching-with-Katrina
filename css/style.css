@@ -185,27 +185,45 @@ nav.pages a.active{opacity:1; border-color:var(--gold); color:var(--brown-deep);
 .statement h2 em{font-style:italic; color:var(--gold);}
 .statement p{max-width:480px; margin:0 auto; font-size:13px;}
 
-/* ---------- 3-up help cards ---------- */
+/* ---------- 4-up help cards ---------- */
 .help{padding:65px 0; margin:35px auto;}
 .help .head{text-align:center; margin-bottom:32px;}
 .help .head h2{font-size:13px; letter-spacing:0.22em; text-transform:uppercase; font-family:var(--sans); font-weight:500; position:relative; display:inline-block; padding-bottom:12px;}
 .help .head h2::after{content:''; position:absolute; left:50%; bottom:0; width:30px; height:1px; background:var(--gold); transform:translateX(-50%);}
-.help-grid{display:flex; flex-wrap:wrap; justify-content:center; gap:80px; padding:0 10px;}
-.help-card{
-  border-radius:var(--radius-md); position:relative; aspect-ratio:4/4.3; color:var(--cream); padding:26px 24px; max-width:390px;
-  background-size:cover; background-position:center;
-  display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center;
-  flex:1 1 300px; max-width:350px;
-  box-shadow:0 22px 40px -18px rgba(44,39,23,0.35);
-  transition:transform 0.3s ease;
-}
-.help-card:nth-child(1){transform:translateY(18px) rotate(-1.2deg); z-index:2;}
-.help-card:nth-child(2){transform:translateY(-18px) rotate(1.2deg); margin-left:-28px; z-index:3;}
-.help-card:nth-child(3){transform:translateY(18px) rotate(-1.2deg); margin-left:-28px; z-index:1;}
 
-.help-card:nth-child(1):hover{transform:translateY(30px) rotate(-2.5deg) scale(1.03); z-index:4;}
-.help-card:nth-child(2):hover{transform:translateY(-30px) rotate(2.5deg) scale(1.03); margin-left:-46px; z-index:4;}
-.help-card:nth-child(3):hover{transform:translateY(30px) rotate(-2.5deg) scale(1.03); margin-left:-46px; z-index:4;}
+.help-grid{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;   /* centres the row (and any leftover cards) */
+  align-items:stretch;
+  gap:28px;                 /* the space between cards */
+  max-width:1180px;
+  margin:0 auto;
+}
+
+.help-card{
+  flex:0 0 calc(25% - 21px);   /* 4 per row, accounting for the gaps */
+  min-height:440px;
+  margin:0;
+  padding:26px 20px;
+  border-radius:var(--radius-md);
+  position:relative;
+  color:var(--cream);
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  text-align:center;
+  box-shadow:0 22px 40px -18px rgba(44,39,23,0.35);
+  transition:transform 0.3s ease, opacity 0.7s ease;
+}
+
+.help-card.reveal.visible:hover{
+  transform:translateY(-8px);
+  transition-delay:0s !important;
+}
 
 .help-card::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(20,17,8,0.65) 30%, rgba(20,17,8,0.15) 65%); z-index:0; border-radius:inherit;}
 .help-card > *{position:relative; z-index:1;}
@@ -215,16 +233,26 @@ nav.pages a.active{opacity:1; border-color:var(--gold); color:var(--brown-deep);
 }
 .help-card .icon svg{width:22px; height:22px; stroke:var(--brown-deep); fill:none; stroke-width:1.4;}
 .help-card h3{color:var(--cream); font-size:16px; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:10px;}
-.help-card p{color:rgba(245,241,230,0.85); font-size:13.5px; margin-bottom:16px; max-width:260px;}
+.help-card p{color:rgba(245,241,230,0.85); font-size:13.5px; margin-bottom:16px; max-width:100%;}
 .help-card .link-arrow{color:var(--cream); border-color:rgba(245,241,230,0.5);}
 
 .help-card.life{background-image:url('../img/life_coaching.jpg');}
-.help-card.career{background-image:url('../img/corporate_coaching.jpg');}
+.help-card.career{background-image:url('../img/corporate_img_coaching.jpg');}
 .help-card.growth{background-image:url('../img/meditation.jpg');}
+.help-card.relationship{background-image:url('../img/relationship_coaching.jpg');}
 
+/* Stronger overlay on the corporate card so the text stays readable */
+.help-card.career::after{
+  background:linear-gradient(0deg, rgba(20,17,8,0.8) 35%, rgba(20,17,8,0.35) 80%);
+}
+
+@media(max-width:1100px){
+  .help-card{ flex:0 0 calc(50% - 14px); }
+}
+@media(max-width:600px){
+  .help-card{ flex:0 0 100%; }
+}
 @media(max-width:960px){
-  .help-card:nth-child(1),
-  .help-card:nth-child(2){transform:none; margin-left:0;}
   .logo-img{width:auto;max-width:200px;height:40px;}
 }
 
@@ -424,7 +452,7 @@ footer.site{background:var(--brown-deep); color:rgba(245,241,230,0.7); padding:4
 @media(max-width:960px){
   .hero .wrap{grid-template-columns:1fr;}
   .hero-photo{max-width:420px;}
-  .help-grid, .tgrid, .bgrid{grid-template-columns:1fr 1fr; gap:24px;}
+  .tgrid, .bgrid{grid-template-columns:1fr 1fr; gap:24px;}
   .about-grid, .contact-grid{grid-template-columns:1fr;}
 
   .statement, .help, .kind, .journey, .cta-split, .quote-band{
