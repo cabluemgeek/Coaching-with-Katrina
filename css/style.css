@@ -202,7 +202,7 @@ nav.pages a.active{opacity:1; border-color:var(--gold); color:var(--brown-deep);
 }
 
 .help-card{
-  flex:0 0 calc(25% - 21px);   /* 4 per row, accounting for the gaps */
+  flex:0 0 calc(35% - 14px);   /* 4 per row, accounting for the gaps */
   min-height:440px;
   margin:0;
   padding:26px 20px;
